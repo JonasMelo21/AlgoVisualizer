@@ -24,6 +24,7 @@ import {
   CheckCircle,
   Type,
   Hash,
+  Users,
 } from "lucide-react";
 
 import ArrayPage from "./Arrays/Arrays.jsx";
@@ -47,6 +48,7 @@ import BacktrackingPage from "./Backtracking/Backtracking.jsx";
 import StringPage from "./Strings/Strings.jsx";
 import BitPage from "./BitManipulation/BitManipulation.jsx";
 import HashingPage from "./Hashing/Hashing.jsx";
+import ContributorsPage from "./Contributors/Contributors.jsx";
 
 const AlgorithmCategories = ({ navigate }) => {
   const [hoveredIndex, setHoveredIndex] = useState(null);
@@ -260,6 +262,17 @@ const AlgorithmCategories = ({ navigate }) => {
         iconBg: "bg-teal-500/20",
         borderColor: "border-teal-500/30",
         iconColor: "text-teal-400",
+      },
+      {
+        name: "Contributors",
+        icon: Users,
+        description:
+          "Explore real-time contribution metrics: commits, lines added/deleted, and a contributor leaderboard powered by the GitHub API.",
+        page: "Contributors",
+        gradient: "from-blue-500 to-indigo-600",
+        iconBg: "bg-blue-500/20",
+        borderColor: "border-blue-500/30",
+        iconColor: "text-blue-400",
       },
     ],
     []
@@ -693,6 +706,8 @@ const HomePage = () => {
         return <DPPage navigate={navigate} initialPage={initialSubPage} />;
       case "BitManipulation":
         return <BitPage navigate={navigate} initialPage={initialSubPage} />;
+      case "Contributors":
+        return <ContributorsPage navigate={navigate} />;
       case "home":
       default:
         return <AlgorithmCategories navigate={navigate} />;
